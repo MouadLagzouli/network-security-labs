@@ -19,7 +19,7 @@ Comment garder une agence connectée lorsqu’un lien tombe ? Mon [projet de fin
 
 > Lors de la coupure simulée depuis vManage, le trafic a basculé sur le transport de secours avec **moins de trois paquets perdus** pendant cet essai sous PNETLab.
 
-[Schéma des trois agences](https://github.com/MouadLagzouli/network-security-labs/tree/main/SD-WAN#architecture-logique) · [Cinq tests de validation](https://github.com/MouadLagzouli/network-security-labs/tree/main/SD-WAN#tests-et-résultats) · [Diagnostic de la coupure](https://github.com/MouadLagzouli/network-security-labs/tree/main/SD-WAN#diagnostic)
+[Topologie PNETLab](https://github.com/MouadLagzouli/network-security-labs/tree/main/SD-WAN#architecture-logique) · [Six tests de validation](https://github.com/MouadLagzouli/network-security-labs/tree/main/SD-WAN#tests-et-résultats) · [Diagnostic de la coupure](https://github.com/MouadLagzouli/network-security-labs/tree/main/SD-WAN#diagnostic)
 
 ## Travaux pratiques à reproduire
 
