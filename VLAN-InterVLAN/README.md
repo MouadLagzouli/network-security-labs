@@ -53,4 +53,4 @@ Le routage inter-VLAN permet aux machines appartenant à des VLANs différents d
 ## Auteur
 
 Mouad Lagzouli  
-Étudiant en Gestion des Réseaux et Sécurité
+Étudiant en Bachelor 3 AIS à IRIS Toulouse · Diplômé du DUT GRS de l’EST de Fès
