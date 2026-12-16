@@ -2,11 +2,17 @@
 
 **Terminé** · Projet de fin d’études · DUT GRS · EST de Fès · 2026
 
-[Architecture](#architecture-logique) · [Routage](#routage) · [Tests](#tests-et-résultats) · [Diagnostic](#diagnostic)
+[Tableau de bord](#supervision) · [Architecture](#architecture-logique) · [Routage](#routage) · [Tests](#tests-et-résultats) · [Diagnostic](#diagnostic)
 
 ## Objectif
 
 Comment maintenir les communications entre trois agences quand le lien MPLS tombe ? Pour le vérifier, nous avons construit une maquette Cisco SD-WAN avec deux transports par site, puis simulé une panne depuis vManage.
+
+## Supervision
+
+![Tableau de bord Cisco vManage avec les trois sites connectés et les trois routeurs WAN Edge en état normal](./vmanage-dashboard.png)
+
+**État du réseau avant analyse** · La vue *Site Health* indique une connectivité WAN complète pour les trois sites. Dans *WAN Edge Health*, les trois routeurs apparaissent en état normal.
 
 ## Architecture logique
 
@@ -44,6 +50,12 @@ Au départ, chaque routeur reçoit deux chemins de coût égal pour chaque rése
 | Routage | Comparer les routes OMP avant et après la politique. | Les deux chemins restent visibles. Cette vue seule ne permet pas de confirmer la priorité effective du MPLS. |
 | Bascule | Désactiver un transport dans vManage. | BFD détecte la panne. Le trafic passe sur le lien de secours avec moins de trois paquets perdus lors de cet essai. |
 | Supervision | Examiner les indicateurs de qualité dans vManage. | Les graphiques permettent de suivre les pertes de paquets et la latence des tunnels. |
+
+### Pertes de paquets sur les tunnels
+
+![Comparaison des pertes sur les chemins MPLS et Internet dans Cisco vManage](./vmanage-loss.png)
+
+**Lecture du graphique** · Chaque courbe représente un chemin entre deux routeurs vEdge. Sur les points affichés, les pertes restent inférieures à 0,5 % sur les deux transports. La mesure ponctuelle de la bascule figure dans le tableau de tests.
 
 ## Diagnostic
 
