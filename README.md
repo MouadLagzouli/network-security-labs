@@ -14,22 +14,16 @@ Je recherche un **stage de 350 heures à Toulouse** en cybersécurité ou en sé
 1. Ouvrir la [topologie inter-VLAN](./VLAN-InterVLAN/TP%20INTER%20VLAN.pkt) dans Packet Tracer. Examiner l’affectation des ports, puis le routage entre les réseaux.
 2. Explorer les [cinq simulations NAT/PAT](./NAT-PAT/). Comparer une association fixe, un pool d’adresses et le partage d’une adresse par plusieurs machines grâce aux ports.
 
-## Projets complémentaires
+## Réseaux multisites et haute disponibilité
 
-Ces projets sont présentés ici sans publier leurs configurations.
+### [Cisco SD-WAN multisite · Projet de fin d’études](./SD-WAN/)
 
-**SD-WAN multisite · Projet de fin d’études à l’EST de Fès**  
-Avec mon équipe, j’ai simulé un réseau Cisco SD-WAN sous PNETLab. Le scénario étudie la continuité des communications entre agences en cas de perte d’un lien WAN.
+Avec mon équipe, j’ai relié trois agences simulées sous PNETLab via MPLS et Internet. Nous avons vérifié les routes OMP et les tunnels IPsec, puis provoqué une coupure depuis vManage pour observer la bascule du trafic.
 
-| Étape | Observation en laboratoire |
-| --- | --- |
-| Connectivité | Les pings entre les sites simulés ont confirmé la communication entre les réseaux locaux. |
-| Routage et sécurité | Nous avons vérifié la distribution des routes par OMP, l’établissement des tunnels IPsec et l’état des sessions BFD. |
-| Bascule | Après la désactivation d’un transport depuis vManage, BFD a détecté la panne et le trafic a basculé sur le lien de secours. |
+[Voir le schéma et les cinq tests](./SD-WAN/)
 
-Ces résultats concernent la maquette PNETLab. Le projet n’a pas fait l’objet d’un déploiement en production.
+### FortiGate HA · En cours
 
-**FortiGate HA · En cours à IRIS Toulouse**  
-Dans ce projet en équipe, je suis chargé des pare-feu. J’ai configuré deux FortiGate 100F en mode actif-passif. Les tests de bascule et de continuité de service restent à documenter.
+À IRIS Toulouse, je suis chargé des pare-feu dans un projet d’équipe. J’ai configuré deux FortiGate 100F en mode actif-passif pour étudier la continuité de service en cas de panne du pare-feu principal.
 
 [Profil GitHub](https://github.com/MouadLagzouli) · [Travaux de programmation](https://github.com/MouadLagzouli/programming-labs)
