@@ -75,6 +75,10 @@ Le parc Cisco existant dans le scénario, la gestion unifiée dans vManage et le
 
 ### Matériel prévu pour la banque
 
+![Cisco UCS, Catalyst et vEdge reliés par Internet et MPLS](./materiel-banque.jpeg)
+
+*Mémoire, p. 47.* Les liaisons rouges représentent le transport MPLS et les bleues le transport Internet dans l’architecture cible.
+
 | Emplacement | Matériel proposé | Rôle |
 | --- | --- | --- |
 | Gestion | 3 Cisco UCS C240 M5 | Cluster vManage |
@@ -143,6 +147,10 @@ Nos premiers essais en version 20.3.x ont rencontré des démarrages instables e
 3. Charger les images correspondant aux rôles de la maquette. Le mémoire identifie notamment `vtedge-20.6.4`, `vtsmart-20.6.4`, `vtbond-20.6.4` et l’image IOL L3 15.4-2T.
 4. Vérifier la présence de vManage, vSmart, vBond et vEdge dans *Add a new node*. Créer trois instances vEdge, régler leurs ressources, puis ajouter les VPC et câbler les interfaces.
 
+![Menu PNETLab de création des nœuds Viptela](./menu-pnetlab.png)
+
+*Mémoire, p. 61.* Le menu de création de PNETLab permet de vérifier que les quatre modèles Viptela sont disponibles.
+
 ### 02 · Établir la connectivité initiale en CLI
 
 Nous avons renseigné le nom, l’identité logique, le site, l’organisation et le point de contact vBond de chaque composant. Nous avons séparé les interfaces de gestion des interfaces de transport avant de configurer les routeurs DSTR, Internet et MPLS.
@@ -182,6 +190,10 @@ Après l’attachement des équipements et la saisie des variables, nous avons r
 ### 09 · Appliquer une politique centralisée
 
 Nous avons défini des listes de sites, de points de transport (TLOC) et de VPN. La politique Hub-and-Spoke associée au VPN 80 vise à faire transiter les échanges entre Fès et Tanger par Casablanca. Après prévisualisation, nous avons activé la politique dans vManage.
+
+![Sélection du modèle Hub-and-Spoke dans vManage](./politique-hub-spoke.png)
+
+*Mémoire, p. 116.* Dans le menu *Add Topology*, nous avons choisi *Hub-and-Spoke* avant de désigner Casablanca comme concentrateur.
 
 Trois décisions sont à distinguer. La topologie définit les relations entre sites. La préférence MPLS exprime le chemin souhaité pour les flux prioritaires. La restriction des couleurs limite les combinaisons de transports admises entre routeurs.
 
@@ -228,6 +240,10 @@ Dans *Simulate Flows*, la vue *All Paths* énumère les possibilités. Quand cet
 ### Pourquoi la coupure locale a échoué
 
 Nous avons d’abord tenté de désactiver l’interface MPLS de vEdge1 depuis sa console. Au moment de valider, le routeur a refusé la modification avec le message `system is-vmanaged`. La configuration de cette interface dépendait du modèle centralisé.
+
+![Console de vEdge1 indiquant le refus de la modification locale](./diagnostic-vmanage.png)
+
+*Mémoire, p. 126.* La dernière ligne explique pourquoi la commande locale n’a pas provoqué de coupure.
 
 Nous avons donc désactivé le transport depuis vManage. Cette fois, la modification a été appliquée et nous avons pu observer la détection BFD et la reprise des échanges sur le second chemin. Le refus initial expliquait pourquoi notre première tentative ne provoquait aucune bascule.
 
