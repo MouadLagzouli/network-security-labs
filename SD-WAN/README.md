@@ -77,7 +77,7 @@ Le parc Cisco existant dans le scénario, la gestion unifiée dans vManage et le
 
 ![Cisco UCS, Catalyst et vEdge reliés par Internet et MPLS](./materiel-banque.jpeg)
 
-*Mémoire, p. 47.* Les liaisons rouges représentent le transport MPLS et les bleues le transport Internet dans l’architecture cible.
+Les liaisons rouges représentent le transport MPLS et les bleues le transport Internet dans l’architecture cible.
 
 | Emplacement | Matériel proposé | Rôle |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ Ce dimensionnement décrit la cible étudiée. Pour expérimenter le routage et 
 
 ### Topologie PNETLab
 
-Nous avons reproduit trois zones fonctionnelles. À gauche de la topologie du mémoire, les contrôleurs rejoignent le commutateur SW. Au centre, le routeur de distribution DSTR les relie aux deux réseaux de transport. Côté agences, chaque vEdge possède deux accès WAN et dessert un poste de test.
+Nous avons reproduit trois zones fonctionnelles. Les contrôleurs sont reliés au commutateur SW. Le routeur de distribution DSTR raccorde ce commutateur aux deux réseaux de transport. Côté agences, chaque vEdge possède deux accès WAN et dessert un poste de test.
 
 ```mermaid
 flowchart TB
@@ -114,7 +114,7 @@ flowchart TB
   T --- Z[VPC Tanger]
 ```
 
-*Topologie redessinée d’après la figure 17 du mémoire, p. 52. Le réseau de gestion hors bande relie séparément les contrôleurs et les vEdge.*
+*Le réseau de gestion hors bande relie séparément les contrôleurs et les vEdge.*
 
 **Rabat et Casablanca ont des rôles différents.** Rabat est le siège de la banque dans l’étude. Dans la maquette à trois sites, vEdge1 à Casablanca joue le rôle de concentrateur dans la politique Hub-and-Spoke. Fès et Tanger représentent les deux sites distants.
 
@@ -144,12 +144,12 @@ Nos premiers essais en version 20.3.x ont rencontré des démarrages instables e
 
 1. Ouvrir une session SSH sur le serveur PNETLab avec PuTTY et préparer le gestionnaire d’images iShare2.
 2. Rechercher les images Viptela et distinguer les machines QEMU des routeurs Cisco IOL utilisés pour le transport.
-3. Charger les images correspondant aux rôles de la maquette. Le mémoire identifie notamment `vtedge-20.6.4`, `vtsmart-20.6.4`, `vtbond-20.6.4` et l’image IOL L3 15.4-2T.
+3. Charger les images correspondant aux rôles de la maquette. Nous avons notamment utilisé `vtedge-20.6.4`, `vtsmart-20.6.4`, `vtbond-20.6.4` et l’image IOL L3 15.4-2T.
 4. Vérifier la présence de vManage, vSmart, vBond et vEdge dans *Add a new node*. Créer trois instances vEdge, régler leurs ressources, puis ajouter les VPC et câbler les interfaces.
 
 ![Menu PNETLab de création des nœuds Viptela](./menu-pnetlab.png)
 
-*Mémoire, p. 61.* Le menu de création de PNETLab permet de vérifier que les quatre modèles Viptela sont disponibles.
+Le menu de création de PNETLab permet de vérifier que les quatre modèles Viptela sont disponibles.
 
 ### 02 · Établir la connectivité initiale en CLI
 
@@ -193,7 +193,7 @@ Nous avons défini des listes de sites, de points de transport (TLOC) et de VPN.
 
 ![Sélection du modèle Hub-and-Spoke dans vManage](./politique-hub-spoke.png)
 
-*Mémoire, p. 116.* Dans le menu *Add Topology*, nous avons choisi *Hub-and-Spoke* avant de désigner Casablanca comme concentrateur.
+Dans le menu *Add Topology*, nous avons choisi *Hub-and-Spoke* avant de désigner Casablanca comme concentrateur.
 
 Trois décisions sont à distinguer. La topologie définit les relations entre sites. La préférence MPLS exprime le chemin souhaité pour les flux prioritaires. La restriction des couleurs limite les combinaisons de transports admises entre routeurs.
 
@@ -229,11 +229,11 @@ Dans *Simulate Flows*, la vue *All Paths* énumère les possibilités. Quand cet
 
 ![Tableau de bord vManage indiquant trois sites connectés et trois routeurs en état normal](./vmanage-dashboard.png)
 
-*Figure 68 du mémoire, p. 127.* La colonne **Site Health** compte les sites joignables. **WAN Edge Health** donne l’état des équipements. Ces deux indicateurs permettent de distinguer la disponibilité d’un site de la santé de son routeur.
+La colonne **Site Health** compte les sites joignables. **WAN Edge Health** donne l’état des équipements. Ces deux indicateurs permettent de distinguer la disponibilité d’un site de la santé de son routeur.
 
 ![Graphique de perte par chemin MPLS et Internet dans vManage](./vmanage-loss.png)
 
-*Application-Aware Routing, p. 129.* Les points visibles restent sous 0,5 % de pertes. Cette vue agrégée renseigne sur la qualité des chemins. Le comptage des paquets perdus pendant la coupure provient de l’essai de bascule.
+Dans la vue *Application-Aware Routing*, les taux de perte affichés restent inférieurs à 0,5 %. Ce graphique renseigne sur la qualité des chemins. Le comptage des paquets perdus pendant la coupure provient de l’essai de bascule.
 
 ## Diagnostic
 
@@ -243,7 +243,7 @@ Nous avons d’abord tenté de désactiver l’interface MPLS de vEdge1 depuis s
 
 ![Console de vEdge1 indiquant le refus de la modification locale](./diagnostic-vmanage.png)
 
-*Mémoire, p. 126.* La dernière ligne explique pourquoi la commande locale n’a pas provoqué de coupure.
+La dernière ligne explique pourquoi la commande locale n’a pas provoqué de coupure.
 
 Nous avons donc désactivé le transport depuis vManage. Cette fois, la modification a été appliquée et nous avons pu observer la détection BFD et la reprise des échanges sur le second chemin. Le refus initial expliquait pourquoi notre première tentative ne provoquait aucune bascule.
 
@@ -254,7 +254,5 @@ Le projet a permis de déployer une configuration commune sur trois agences, de 
 La maquette valide la connectivité IP en laboratoire. Pour évaluer la continuité d’une transaction bancaire, il faudrait également tester des sessions applicatives persistantes, chronométrer plusieurs bascules dans les deux sens et vérifier le passage effectif des flux par le concentrateur. La panne d’un contrôleur et la montée en charge restent aussi à étudier.
 
 **Compétences mobilisées** · Conception WAN, virtualisation PNETLab, OSPF, PKI avec XCA, déploiement par modèles, routage OMP, supervision BFD et diagnostic de bascule.
-
-*Source · Mémoire de fin d’études « Optimisation des réseaux WAN multi-sites à travers une solution SD-WAN », EST de Fès, 2026. Étude et conception p. 18–48, réalisation p. 49–120, validation p. 121–137.*
 
 [Retour au sommaire](#sommaire) · [Portfolio réseau](../) · [Profil GitHub](https://github.com/MouadLagzouli)
